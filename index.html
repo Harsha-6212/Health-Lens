@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Lens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2b7cff, #00c6ff);
+            color: white;
+        }
+
+        header {
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary { background: #2b7cff; color: white; }
+        .danger { background: red; color: white; }
+        .secondary { background: #eef3ff; color: #2b7cff; }
+
+        .hospital {
+            background: #f0f5ff;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🏥 Health Lens</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Check Your Symptoms</h3>
+        <input type="text" id="symptoms" placeholder="fever, cough, child, burn, skin, allergy">
+        <button class="primary" onclick="checkDisease()">Check</button>
+        <button class="danger" onclick="emergency()">🚨 Emergency</button>
+    </div>
+
+    <div id="result" class="card" style="display:none;"></div>
+
+</div>
+
+<script>
+
+function checkDisease() {
+    let symptom = document.getElementById("symptoms").value.toLowerCase();
+    let resultBox = document.getElementById("result");
+
+    let disease = "";
+    let doctor = "";
+    let hospitalsHTML = "";
+
+    // 🤒 GENERAL
+    if (symptom.includes("fever") || symptom.includes("cough")) {
+        disease = "General Infection";
+        doctor = "General Physician";
+
+        hospitalsHTML = `
+        <div class="hospital"><b>Crest Hospital</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Crest Hospital Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Crest Hospital Vijayawada')">🧭 Directions</button></div>
+
+        <div class="hospital"><b>Andhra Hospitals</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Andhra Hospitals Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Andhra Hospitals Vijayawada')">🧭 Directions</button></div>
+
+        <div class="hospital"><b>Ramesh Hospitals</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Ramesh Hospitals Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Ramesh Hospitals Vijayawada')">🧭 Directions</button></div>
+        `;
+    }
+
+    // 👶 CHILD
+    else if (symptom.includes("child") || symptom.includes("baby")) {
+        disease = "Pediatric Issue";
+        doctor = "Child Specialist";
+
+        hospitalsHTML = `
+        <div class="hospital"><b>Akshara Children Hospital</b><br>📍 Kanuru<br>💰 ₹300
+        <button class="secondary" onclick="openMap('Akshara Children Hospital Kanuru')">📍 Map</button>
+        <button class="primary" onclick="directions('Akshara Children Hospital Kanuru')">🧭 Directions</button></div>
+
+        <div class="hospital"><b>Rainbow Children Clinic</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Rainbow Children Hospital Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Rainbow Children Hospital Vijayawada')">🧭 Directions</button></div>
+        `;
+    }
+
+    // 🔥 BURNS
+    else if (symptom.includes("burn")) {
+        disease = "Burn Injury";
+        doctor = "Plastic Surgeon";
+
+        hospitalsHTML = `
+        <div class="hospital"><b>Pratap Hospital</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Pratap Hospital Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Pratap Hospital Vijayawada')">🧭 Directions</button></div>
+        `;
+    }
+
+    // 🌿 HOMEOPATHY
+    else if (symptom.includes("skin") || symptom.includes("allergy") || symptom.includes("chronic")) {
+        disease = "Chronic / Skin Issue";
+        doctor = "Homeopathy Doctor";
+
+        hospitalsHTML = `
+        <div class="hospital"><b>Dr Batra's Homeopathy Clinic</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Dr Batra Homeopathy Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Dr Batra Homeopathy Vijayawada')">🧭 Directions</button></div>
+
+        <div class="hospital"><b>Positive Homeopathy</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Positive Homeopathy Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Positive Homeopathy Vijayawada')">🧭 Directions</button></div>
+        `;
+    }
+
+    // 🚨 EMERGENCY
+    else if (symptom.includes("accident") || symptom.includes("serious")) {
+        disease = "Emergency Case";
+        doctor = "Emergency Specialist";
+
+        hospitalsHTML = `
+        <div class="hospital"><b>Emergency Vijaya Hospital</b><br>📍 Patamata<br>💰 ₹300
+        <button class="secondary" onclick="openMap('Vijaya Hospital Patamata')">📍 Map</button>
+        <button class="primary" onclick="directions('Vijaya Hospital Patamata')">🧭 Directions</button></div>
+        `;
+    }
+
+    else {
+        disease = "Consult Doctor";
+        doctor = "General Physician";
+
+        hospitalsHTML = `
+        <div class="hospital"><b>Crest Hospital</b><br>💰 ₹300
+        <button class="secondary" onclick="openMap('Crest Hospital Vijayawada')">📍 Map</button>
+        <button class="primary" onclick="directions('Crest Hospital Vijayawada')">🧭 Directions</button></div>
+        `;
+    }
+
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+        <h3>Result</h3>
+        <p><b>Disease:</b> ${disease}</p>
+        <p><b>Doctor:</b> ${doctor}</p>
+        <h4>Hospitals</h4>
+        ${hospitalsHTML}
+    `;
+}
+
+// MAP
+function openMap(place) {
+    window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place));
+}
+
+// DIRECTIONS
+function directions(place) {
+    window.open("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place));
+}
+
+// EMERGENCY
+function emergency() {
+    alert("Calling Ambulance 🚑");
+    window.location.href = "tel:108";
+}
+
+</script>
+
+</body>
+</html>
